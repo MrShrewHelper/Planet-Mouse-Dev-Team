@@ -1,5 +1,6 @@
 // David Madden, Amani Liu, Jayden Liu, Dylan Cheng
 // To run, you also have to put vicky and UMP image onto your processing document
+// Also seperate each class
 
 
 // ==========================================

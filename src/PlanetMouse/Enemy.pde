@@ -1,28 +1,26 @@
-// Amani
+//Amani
 class Enemy {
-  int x, y, w, h, health;
-  color c1;
+  float x, y;                  
+  float leftLimit, rightLimit;
+  float speed = 1.2;
 
-  Enemy() {
-    x = 50;
-    y = 50;
-    w = 90; 
-    h = 90; 
-    health = 100;
-    c1 = color(#FF0000);
+  Enemy(float x, float y, float leftLimit, float rightLimit) {
+    this.x = x;
+    this.y = y;
+    this.leftLimit = leftLimit;
+    this.rightLimit = rightLimit;
+  }
+
+  void update() {
+    x = x + speed;
+    if (x <= leftLimit || x >= rightLimit) {
+      speed = speed * -1;
+    }
   }
 
   void display() {
-    fill(c1);
-    rect(x, y, w, h);
-  }
-
-  void move(char dir) {
-  }
-
-  void fire() {
-  }
-
-  void attack() {
+    fill(200, 40, 40);
+    noStroke();
+    ellipse(x, y, 30, 30);
   }
 }

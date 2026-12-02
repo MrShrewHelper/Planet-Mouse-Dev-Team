@@ -1,4 +1,4 @@
-// Amani
+// Amani Liu
   class Enemy {
   float x, y, speed;
   int w, h, health, damage;

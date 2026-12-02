@@ -29,6 +29,7 @@ void draw() {
   background(#D3D3D3); // light grey for background
 
   // Code for game over
+// Made By David Madden
   if (player.health <= 0) {
     fill(0);
     textSize(50);

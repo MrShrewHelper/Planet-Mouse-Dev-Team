@@ -2,13 +2,19 @@
 
 float gravity = 0.6;
 float groundLevel = 500;
-int level = 1; // You can change the level here to test boss, but we haven’t made levels work yet
+int level = 1; 
 
 Player player;
 Enemy enemy;
 Boss boss;
 Attack bossProjectile;
 Platform[] platforms = new Platform[4];
+
+int gameState = 0;
+Button startBtn;
+Button creditsBtn;
+Button backBtn;
+Button[] levelBtns = new Button[10];
 
 void setup() {
   size(1000, 600);
@@ -19,81 +25,113 @@ void setup() {
   boss = new Boss();
   bossProjectile = new Attack(boss.x + boss.w / 2, boss.y + boss.h, -5);
 
-  // This code creates 4 random platforms or calls them into existence
   for (int i = 0; i < platforms.length; i++) {
     platforms[i] = new Platform();
+  }
+  
+  startBtn = new Button(width/2 - 100, 250, 200, 50, "START", color(141, 153, 183), color(93, 101, 120));
+  creditsBtn = new Button(width/2 - 100, 320, 200, 50, "CREDITS", color(141, 153, 183), color(93, 101, 120));
+  backBtn = new Button(20, 20, 100, 40, "BACK", color(184, 171, 141), color(99, 90, 69));
+  
+  int startX = 150;
+  int startY = 200;
+  for(int i = 0; i < 10; i++) {
+    int col = i % 5; 
+    int row = i / 5; 
+    levelBtns[i] = new Button(startX + (col * 150), startY + (row * 100), 100, 50, "Level " + (i+1), color(141, 153, 183), color(93, 101, 120));
+    
+    if (i > 0) {
+      levelBtns[i].active = false; 
+    }
   }
 }
 
 void draw() {
-  background(#D3D3D3); // light grey for background
+  if (gameState == 0) {
+    drawStartScreen();
+  } else if (gameState == 1) {
+    drawCreditsScreen();
+  } else if (gameState == 2) {
+    drawLevelSelect();
+  } else if (gameState == 3) {
+    drawGame();
+  }
+}
 
-  // Code for game over
-// Made By David Madden
+void drawGame() {
+  background(#D3D3D3); 
+
   if (player.health <= 0) {
     fill(0);
     textSize(50);
     textAlign(CENTER);
-    fill(#FF0000); // red game over text
+    fill(#FF0000); 
     text("GAME OVER", width / 2, height / 2);
     return;
   }
 
-  // Draw the ground
-  fill(#A9A9A9); // Dark Grey, but we have options for the color like this color #696969
+  fill(#A9A9A9); 
   noStroke();
   rect(0, groundLevel, width, height - groundLevel);
 
-  // Code for UI (Player Hp and the level they are on)
   fill(0);
   textSize(24);
-  textAlign(LEFT);
+  textAlign(LEFT, BASELINE);
   text("Level: " + level, 20, 40);
-  textAlign(RIGHT);
+  textAlign(RIGHT, BASELINE);
   text("Health: " + player.health, width - 20, 40);
 
-  // code which resets ground check so player falls when walking off a platform, part of platform collision
   player.ground = false;
-
   player.move();
   player.display();
 
-  // Part of our code which calls the platforms into existence and check if the player lands on them
   for (int i = 0; i < platforms.length; i++) {
     platforms[i].display();
     platforms[i].checkLanding(player);
   }
 
-  // Makes regular enemy appears before level 10
   if (level < 10) {
     enemy.display();
     enemy.shoot(player);
   }
 
-  // Makes the boss appears on level 10
   if (level == 10) {
     boss.display();
     boss.shoot(player);
   }
 }
 
+void mouseReleased() {
+  if (gameState == 0) {
+    if (startBtn.hover) gameState = 2; 
+    if (creditsBtn.hover) gameState = 1; 
+  } 
+  else if (gameState == 1) {
+    if (backBtn.hover) gameState = 0; 
+  } 
+  else if (gameState == 2) {
+    if (backBtn.hover) gameState = 0; 
+    
+    for(int i = 0; i < 10; i++) {
+      if (levelBtns[i].hover && levelBtns[i].active) {
+        level = i + 1;
+        gameState = 3; 
+      }
+    }
+  }
+}
+
 void keyPressed() {
-  if (key == 'a') {
-    player.leftPressed = true;
-  }
-  if (key == 'd') {
-    player.rightPressed = true;
-  }
-  if (key == 'w') {
-    player.jump();
+  if (gameState == 3) { 
+    if (key == 'a') player.leftPressed = true;
+    if (key == 'd') player.rightPressed = true;
+    if (key == 'w') player.jump();
   }
 }
 
 void keyReleased() {
-  if (key == 'a') {
-    player.leftPressed = false;
-  }
-  if (key == 'd') {
-    player.rightPressed = false;
+  if (gameState == 3) {
+    if (key == 'a') player.leftPressed = false;
+    if (key == 'd') player.rightPressed = false;
   }
 }

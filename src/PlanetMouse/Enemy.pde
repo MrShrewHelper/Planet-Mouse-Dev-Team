@@ -23,7 +23,7 @@
 
   void display() {
     if (alive == true) {
-      // Code which moves the enemy left and right
+      // code which makes enemy move left/right
       x = x + speed;
 
       // turns around when hitting the edge of the screen

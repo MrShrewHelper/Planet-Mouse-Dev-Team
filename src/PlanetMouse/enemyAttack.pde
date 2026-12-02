@@ -7,16 +7,16 @@ class Attack {
   Attack(float startX, float startY, float startSpeed) {
     x = startX;
     y = startY;
-    w = 10;
-    h = 30;
+    w = 40;
+    h = 40;
     speedX = 6;
     speedY = startSpeed;
-    b1 = loadImage("TheRealAttack.png");
+    b1 = loadImage("vikyBomb.png");
   }
 
   void display() {
     imageMode(CENTER);
-    image(b1, x, y);
+    image(b1, x, y,w,h);
   }
 
   void move() {

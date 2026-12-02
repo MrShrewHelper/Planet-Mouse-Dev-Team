@@ -39,7 +39,7 @@ class Player {
       image(playerImgRight, x, y, radius * 3.6, radius * 3.6);
     }
   }
-
+// Jayden Liu
   void move() {
     // Apply gravity when in the air
     if (ground == false) {

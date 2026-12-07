@@ -1,8 +1,8 @@
+```java
 //David Madden
 class level {
   int level;
   Player p;
-
   level() {
     level=1;
     if (p.x > width) {
@@ -11,3 +11,4 @@ class level {
     }
   }
 }
+```

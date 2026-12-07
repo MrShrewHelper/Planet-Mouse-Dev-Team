@@ -1,92 +1,30 @@
-// Amani Liu
 
+// Example 10-5: Object-oriented timer
+// credit to Daniel Shiffman
+class Timer {
 
+  int savedTime; // When Timer started
+  int totalTime; // How long Timer should last
 
-class Enemy {
-  float x, y, speed;
-  int w, h, health, damage;
-  boolean alive; // checks if the enemy is alive if the player has defeated it
-  PImage vikyImg;
-  Attack enemyProjectile;
-  Timer objDist;
-
-  Enemy(float startX, float startY) {
-    x = startX;
-    y = startY;
-    w = 80;
-    h = 80;
-    speed = -2;
-    health = 50;
-    damage = 10;
-    alive = true;
-    vikyImg = loadImage("normalvicky.png");
-
-
-
-
-
-
-    // creates teh new projectile
-    objDist = new Timer(2500);
-    objDist.start();
-    enemyProjectile = new Attack(x + w / 2, y + h / 2, 0);
-    
+  Timer(int tempTotalTime) {
+    totalTime = tempTotalTime;
   }
 
-  void display() {
-    if (alive == true) {
-      // code which makes enemy move left/right
-      x = x + speed;
-
-      // turns around when hitting the edge of the screen
-      if (x < 0 || x > width - w) {
-        speed = speed * -1;
-      }
-
-      // makes the enemy
-      imageMode(CORNER);
-      image(vikyImg, x, y, w, h);
-    }
+  // Starting the timer
+  void start() {
+    // When the timer starts it stores the current time in milliseconds.
+    savedTime = millis();
   }
 
-  void aimAt(Player p) {
-    // projectile starts at the cneter of the enemy
-    enemyProjectile.x = x + w / 2;
-    enemyProjectile.y = y + h / 2;
-
-    // enemy fires at player
-    float dx = p.x - enemyProjectile.x;
-    float dy = p.y - enemyProjectile.y;
-    float totalDist = dist(enemyProjectile.x, enemyProjectile.y, p.x, p.y);
-
-    // enemy projectiles fire art speed of 6
-    if (totalDist > 0) {
-      enemyProjectile.speedX = (dx / totalDist) * 6;
-      enemyProjectile.speedY = -(dy / totalDist) * 6;
-    }
-  }
-
-
-
-
-  void shoot(Player p) {
-    if (alive == true) {
-      enemyProjectile.move();
-      enemyProjectile.display();
-
-      // Collision for projectile and player
-      float distance = dist(p.x, p.y, enemyProjectile.x, enemyProjectile.y);
-      if (distance < 35) {
-        p.health = p.health - damage;
-        enemyProjectile.x = -1000;
-      }
-      if (objDist.isFinished()) {
-        aimAt(p);
-        objDist.start();
-      }
+  // The function isFinished() returns true if 5,000 ms have passed. 
+  // The work of the timer is farmed out to this method.
+  boolean isFinished() { 
+    // Check how much time has passed
+    int passedTime = millis()- savedTime;
+    if (passedTime > totalTime) {
+      return true;
+    } else {
+      return false;
     }
   }
 }
-
-
-

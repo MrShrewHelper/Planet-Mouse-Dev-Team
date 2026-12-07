@@ -94,6 +94,13 @@ void draw() {
       player.x=player.x-950;
       level=level+1;
     }
+    if(boss.health<0) {
+      fill(#1399BC);
+    rect(500,300,1000,600);
+    fill(#FFE817);
+    text("You Win",500,300);
+noLoop();
+    }
 }
 
 void keyPressed() {

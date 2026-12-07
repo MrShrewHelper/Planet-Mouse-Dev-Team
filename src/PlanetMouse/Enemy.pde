@@ -1,10 +1,14 @@
 // Amani Liu
-  class Enemy {
+
+
+
+class Enemy {
   float x, y, speed;
   int w, h, health, damage;
   boolean alive; // checks if the enemy is alive if the player has defeated it
   PImage vikyImg;
   Attack enemyProjectile;
+  Timer objDist;
 
   Enemy(float startX, float startY) {
     x = startX;
@@ -17,8 +21,16 @@
     alive = true;
     vikyImg = loadImage("normalvicky.png");
 
+
+
+
+
+
     // creates teh new projectile
+    objDist = new Timer(2500);
+    objDist.start();
     enemyProjectile = new Attack(x + w / 2, y + h / 2, 0);
+    
   }
 
   void display() {
@@ -54,6 +66,9 @@
     }
   }
 
+
+
+
   void shoot(Player p) {
     if (alive == true) {
       enemyProjectile.move();
@@ -63,13 +78,15 @@
       float distance = dist(p.x, p.y, enemyProjectile.x, enemyProjectile.y);
       if (distance < 35) {
         p.health = p.health - damage;
-        aimAt(p);
+        enemyProjectile.x = -1000;
       }
-
-      // makes the projectile delete itself and then fires a new one if it goes off the screen (so a computer's Ram doesn’t get) fried
-      if (enemyProjectile.isOffScreen() == true) {
+      if (objDist.isFinished()) {
         aimAt(p);
+        objDist.start();
       }
     }
   }
 }
+
+
+

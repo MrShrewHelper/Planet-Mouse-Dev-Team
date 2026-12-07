@@ -7,8 +7,8 @@ class bAttack {
   bAttack(float startX, float startY, float startSpeed) {
     x = startX;
     y = startY;
-    w = 10;
-    h = 30;
+    w = 100;
+    h = 100;
     speedX = 6;
     speedY = startSpeed;
     b1 = loadImage("TheRealAttack.png");
@@ -16,7 +16,7 @@ class bAttack {
 
   void display() {
     imageMode(CENTER);
-    image(b1, x, y);
+    image(b1, x, y,w,h);
   }
 
   void move() {

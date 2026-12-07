@@ -79,7 +79,6 @@ player.x =player.x-950;
   // Makes the boss appears on level 10
   if (level = 10) {
     boss.display();
-    boss.shoot(player);
   }
 }
 

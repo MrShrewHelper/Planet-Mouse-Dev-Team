@@ -90,7 +90,12 @@ void draw() {
       boss.shoot(player);
     }
   }
+    if (player.x >= width) {
+      player.x=player.x-950;
+      level=level+1;
+    }
 }
+
 void keyPressed() {
   if (gameState == 3) {
     if (key == 'a') {

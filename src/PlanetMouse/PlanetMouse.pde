@@ -2,8 +2,8 @@
 
 float gravity = 0.6;
 float groundLevel = 500;
-int level = 1; // You can change the level here to test boss, but we havent made levels work yet
-
+int level = 10; // You can change the level here to test boss, but we havent made levels work yet
+level levels;
 Player player;
 Enemy enemy;
 Boss boss;
@@ -16,8 +16,8 @@ void setup() {
 
   player = new Player();
   enemy = new Enemy(700, groundLevel - 80);
-  boss = new Boss();
-  bossProjectile = new Attack(boss.x + boss.w / 2, boss.y + boss.h, -5);
+  boss = new Boss(700, groundLevel - 80);
+ 
 
   // This code creates 4 random platforms or calls them into existence
   for (int i = 0; i < platforms.length; i++) {
@@ -27,7 +27,7 @@ void setup() {
 
 void draw() {
   background(#D3D3D3); // light grey for background
-
+//DavidMadden
   // Code for game over
   if (player.health <= 0) {
     fill(0);
@@ -37,7 +37,11 @@ void draw() {
     text("GAME OVER", width / 2, height / 2);
     return;
   }
-
+  //level changing
+if(player.x>width-10) {
+level=level+1;
+player.x =player.x-950;
+}
   // Draw the ground
   fill(#696969); // Dark Grey, but we have options for the color like this color //#A9A9A9 
   noStroke();
@@ -67,10 +71,13 @@ void draw() {
   if (level < 10) {
     enemy.display();
     enemy.shoot(player);
+  } else if(level >10) {
+    enemy.display();
+    enemy.shoot(player);
   }
 
   // Makes the boss appears on level 10
-  if (level == 10) {
+  if (level = 10) {
     boss.display();
     boss.shoot(player);
   }

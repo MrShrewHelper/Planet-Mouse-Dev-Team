@@ -4,7 +4,7 @@ float gravity = 0.6;
 float groundLevel = 500;
 int gameState = 0; // 0 is start screen Dylan
 Button startBtn;
-int level = 1; // You can change the level here to test boss, but we havent made levels work yet
+int level = 9; // You can change the level here to test boss, but we havent made levels work yet
 
 Player player;
 Enemy enemy;
@@ -18,7 +18,7 @@ void setup() {
 
   player = new Player();
   enemy = new Enemy(700, groundLevel - 80);
-  boss = new Boss();
+  boss = new Boss(700, groundLevel - 80);
   bossProjectile = new Attack(boss.x + boss.w / 2, boss.y + boss.h, -5);
 
   // This code creates 4 random platforms or calls them into existence

@@ -15,7 +15,7 @@ class Enemy {
     y = startY;
     w = 80;
     h = 80;
-    speed = -2;
+    speed = 5;
     health = 50;
     damage = 10;
     alive = true;
@@ -27,7 +27,7 @@ class Enemy {
 
 
     // creates teh new projectile
-    objDist = new Timer(2500);
+    objDist = new Timer(2000);
     objDist.start();
     enemyProjectile = new Attack(x + w / 2, y + h / 2, 0);
     
@@ -61,8 +61,8 @@ class Enemy {
 
     // enemy projectiles fire art speed of 6
     if (totalDist > 0) {
-      enemyProjectile.speedX = (dx / totalDist) * 6;
-      enemyProjectile.speedY = -(dy / totalDist) * 6;
+      enemyProjectile.speedX = (dx / totalDist) * 10;
+      enemyProjectile.speedY = -(dy / totalDist) * 10;
     }
   }
 
@@ -87,6 +87,3 @@ class Enemy {
     }
   }
 }
-
-
-

@@ -20,7 +20,7 @@ void setup() {
   virks1 = new Enemy(700, groundLevel - 80);
   virks2 = new Enemy(500, groundLevel - 80);
   virks3 = new Enemy(300, groundLevel - 80);
-  dash=new Timer(1000);
+  dash=new Timer(2000);
 
     boss = new Boss(700, groundLevel - 80);
   bossProjectile = new Attack(boss.x + boss.w / 2, boss.y + boss.h, -5);

@@ -24,7 +24,7 @@ class Boss {
 
 
     // creates the new projectile
-    bp = new Timer(2500);
+    bp = new Timer(1000);
     bp.start();
       bossProjectile = new bAttack(x + w / 2, y + h / 2, 0);
       
@@ -34,7 +34,7 @@ class Boss {
     if (alive == true) {
 
       // makes the enemy
-      imageMode(CORNER);
+      imageMode(CENTER);
       image(Juan, x, y, w, h);
     }
   }
@@ -51,8 +51,8 @@ class Boss {
 
     // enemy projectiles fire art speed of 6
     if (totalDist > 0) {
-      bossProjectile.speedX = (dx / totalDist) * 6;
-      bossProjectile.speedY = -(dy / totalDist) * 6;
+      bossProjectile.speedX = (dx / totalDist) * 15;
+      bossProjectile.speedY = -(dy / totalDist) * 15;
     }
   }
 
@@ -66,14 +66,14 @@ class Boss {
 
       // Collision for projectile and player
       float distance = dist(p.x, p.y, bossProjectile.x, bossProjectile.y);
-      if (distance < 35) {
+      if (distance < 40) {
         p.health = p.health - damage;
         bossProjectile.x = -1000;
       }
       if (bp.isFinished()) {
-        aimAt(p);
         x=random(50,900);
-      y=random(100,500);
+        y=random(-50,300);
+        aimAt(p);
         bp.start();
       }
     }

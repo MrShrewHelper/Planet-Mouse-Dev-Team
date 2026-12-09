@@ -4,7 +4,7 @@ float gravity = 0.6;
 float groundLevel = 500;
 int gameState = 0; // 0 is start screen Dylan
 Button startBtn;
-int level = 1; // You can change the level here to test boss, but we havent made levels work yet
+int level = 10; // You can change the level here to test boss, but we havent made levels work yet
 
 Player player;
 Enemy enemy;
@@ -25,7 +25,7 @@ void setup() {
   for (int i = 0; i < platforms.length; i++) {
     platforms[i] = new Platform();
   }
-//start button
+  //start button
   startBtn = new Button(width/2 - 100, 300, 200, 50, "START", color(141, 153, 183), color(93, 101, 120));
 }
 
@@ -35,11 +35,11 @@ void draw() {
     fill(0);
     textSize(50);
     textAlign(CENTER, CENTER);
-    text("MENU for now", width/2, 150);  
+    text("MENU for now", width/2, 150);
     //gamestate was dylan basically how it works gamestate = 0 is menu 3 is the actual game im thinking of making it like 1 is the level selector and 2 is the credits or something we can change it later
     startBtn.mouseOver(mouseX, mouseY);
     startBtn.display();
-} else if (gameState == 3) {
+  } else if (gameState == 3) {
     //gamestate = 3 is the actual game like you guys made
     background(#D3D3D3);
 
@@ -90,17 +90,25 @@ void draw() {
       boss.shoot(player);
     }
   }
-    if (player.x >= width) {
-      player.x=player.x-950;
-      level=level+1;
+  
+  if (player.x >= width && level<10) {
+    player.x=player.x-950;
+    level=level+1;
+  }
+  if (level==10) {
+    if (player.x >1000) {
+      player.x = 1000;
+    } else if (player.x < 0) {
+      player.x = 0;
     }
-    if(boss.health<0) {
-      fill(#1399BC);
-    rect(500,300,1000,600);
+  }
+  if (boss.health<0) {
+    fill(#1399BC);
+    rect(500, 300, 1000, 600);
     fill(#FFE817);
-    text("You Win",500,300);
-noLoop();
-    }
+    text("You Win", 500, 300);
+    noLoop();
+  }
 }
 
 void keyPressed() {

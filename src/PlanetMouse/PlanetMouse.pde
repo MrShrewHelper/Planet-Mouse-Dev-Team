@@ -4,7 +4,7 @@ float gravity = 0.6;
 float groundLevel = 500;
 int gameState = 0; // 0 is start screen Dylan
 Button startBtn;
-int level = 10; // You can change the level here to test boss, but we havent made levels work yet
+int level = 1; // You can change the level here to test boss, but we havent made levels work yet
 
 Player player;
 Enemy enemy;

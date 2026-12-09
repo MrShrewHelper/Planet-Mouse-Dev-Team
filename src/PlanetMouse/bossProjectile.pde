@@ -11,7 +11,7 @@ class bAttack {
     h = 100;
     speedX = 6;
     speedY = startSpeed;
-    b1 = loadImage("TheRealAttack.png");
+    b1 = loadImage("JuanPro.png");
   }
 
   void display() {

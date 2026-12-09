@@ -7,18 +7,22 @@ Button startBtn;
 int level = 1; // You can change the level here to test boss, but we havent made levels work yet
 
 Player player;
-Enemy enemy;
+Enemy virks1, virks2, virks3;
 Boss boss;
 Attack bossProjectile;
 Platform[] platforms = new Platform[4];
-
+Timer dash;
 void setup() {
   size(1000, 600);
   frameRate(60);
 
   player = new Player();
-  enemy = new Enemy(700, groundLevel - 80);
-  boss = new Boss(700, groundLevel - 80);
+  virks1 = new Enemy(700, groundLevel - 80);
+  virks2 = new Enemy(500, groundLevel - 80);
+  virks3 = new Enemy(300, groundLevel - 80);
+  dash=new Timer(1000);
+
+    boss = new Boss(700, groundLevel - 80);
   bossProjectile = new Attack(boss.x + boss.w / 2, boss.y + boss.h, -5);
 
   // This code creates 4 random platforms or calls them into existence
@@ -39,6 +43,7 @@ void draw() {
     //gamestate was dylan basically how it works gamestate = 0 is menu 3 is the actual game im thinking of making it like 1 is the level selector and 2 is the credits or something we can change it later
     startBtn.mouseOver(mouseX, mouseY);
     startBtn.display();
+    dash.start();
   } else if (gameState == 3) {
     //gamestate = 3 is the actual game like you guys made
     background(#D3D3D3);
@@ -79,9 +84,19 @@ void draw() {
     }
 
     // Makes regular enemy appears before level 10
-    if (level < 10) {
-      enemy.display();
-      enemy.shoot(player);
+    if (level<10) {
+      if (level > 0) {
+        virks1.display();
+        virks1.shoot(player);
+      }
+      if (level > 3) {
+        virks2.display();
+        virks2.shoot(player);
+      }
+      if (level > 5) {
+        virks3.display();
+        virks3.shoot(player);
+      }
     }
 
     // Makes the boss appears on level 10
@@ -90,7 +105,7 @@ void draw() {
       boss.shoot(player);
     }
   }
-  
+
   if (player.x >= width && level<10) {
     player.x=player.x-950;
     level=level+1;
@@ -121,6 +136,12 @@ void keyPressed() {
     }
     if (key == 'w') {
       player.jump();
+    }
+    if (key == 'q' && player.velocityX > 0 && dash.isFinished()) {
+      player.x=player.x+200;
+      dash.start();
+    } else if (key == 'q' && player.velocityX < 0) {
+      player.x=player.x-200;
     }
   }
 }

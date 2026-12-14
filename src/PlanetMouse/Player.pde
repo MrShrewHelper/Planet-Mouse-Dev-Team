@@ -51,7 +51,7 @@ class Player {
       velocityY = velocityY + gravity;
     }
 
-    // Fixed facing directions to match your comment (-1 left, 1 right)
+ 
     if (leftPressed == true) {
       velocityX = -5;
       facing = -1;
@@ -74,7 +74,7 @@ class Player {
       x = width;
     }
 
-    // Stops player from falling through the ground (ensure 'groundLevel' is defined globally)
+
     float playerBottom = y + radius * 1.8;
     if (playerBottom >= groundLevel) {
       y = groundLevel - radius * 1.8;
@@ -115,13 +115,13 @@ class Player {
   }
 
   void shoot() {
-    // Use Processing's built-in mousePressed, or fix your boolean check to ==
+  
     if (mousePressed == true && c.isFinished()) {
       pP.move();
       pP.display();
       c.start();
     }
-  } // Added missing closing brace
+  } 
 }
 
 

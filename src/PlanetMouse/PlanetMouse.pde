@@ -30,7 +30,6 @@ void setup() {
   virks1 = new Enemy(700, groundLevel - 80);
   virks2 = new Enemy(500, groundLevel - 80);
   virks3 = new Enemy(300, groundLevel - 80);
-
   // Boss uses imageMode(CENTER) with h = 250, so y = groundLevel - 125 rests on the ground
   boss = new Boss(750, groundLevel - 125);
 
@@ -75,7 +74,7 @@ void draw() {
     text("Level: " + level, 20, 40);
 
     textSize(18);
-    text(dash.isFinished() ? "Dash: READY (Q)" : "Dash: Recharging...", 20, 70);
+    text(dash.isFinished() ? "Dash: READY (SHIFT)" : "Dash: Recharging...", 20, 70);
 
     textSize(24);
     textAlign(RIGHT);
@@ -194,7 +193,7 @@ void keyPressed() {
     if (key == 'w' || key == 'W') {
       player.jump();
     }
-    if ((key == 'q' || key == 'Q') && dash.isFinished()) {
+    if ((key == CODED && keyCode == SHIFT) && dash.isFinished()) {
       int dashDir = 0;
       if (player.velocityX > 0 || player.rightPressed) {
         dashDir = 1;

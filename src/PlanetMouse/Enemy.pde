@@ -3,8 +3,8 @@
 
 
 class Enemy {
-  float x, y, speed;
-  int w, h, health, damage;
+  float x, y, speed, health, damage;
+  int w, h;
   boolean alive; // checks if the enemy is alive if the player has defeated it
   PImage vikyImg;
   Attack enemyProjectile;
@@ -17,7 +17,7 @@ class Enemy {
     h = 80;
     speed = 5;
     health = 50;
-    damage = 10;
+    damage = 0;
     alive = true;
     vikyImg = loadImage("normalvicky.png");
 
@@ -46,6 +46,8 @@ class Enemy {
       // makes the enemy
       imageMode(CORNER);
       image(vikyImg, x, y, w, h);
+    }else if(alive == false) {
+    noLoop();
     }
   }
 
@@ -84,6 +86,9 @@ class Enemy {
         aimAt(p);
         objDist.start();
       }
+    }
+    if(health<=0){
+alive=false;
     }
   }
 }

@@ -17,7 +17,7 @@ class Enemy {
     h = 80;
     speed = 5;
     health = 50;
-    damage = 0;
+    damage = 10;
     alive = true;
     vikyImg = loadImage("normalvicky.png");
 

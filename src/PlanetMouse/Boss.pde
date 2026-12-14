@@ -13,8 +13,8 @@ class Boss {
     w = 250;
     h = 250;
     speed = -2;
-    health = 50;
-    damage = 10;
+    health = 500;
+    damage = 30;
     alive = true;
     Juan = loadImage("Juan.png");
 

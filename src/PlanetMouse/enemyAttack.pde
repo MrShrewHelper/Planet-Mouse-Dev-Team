@@ -1,4 +1,4 @@
-//Amani & David
+//Amani
 class Attack {
   float x, y, speedX, speedY;
   int w, h;

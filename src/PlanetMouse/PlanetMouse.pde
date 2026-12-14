@@ -2,41 +2,43 @@
 
 float gravity = 0.6;
 float groundLevel = 500;
-int gameState = 0; // 0 is start screen Dylan
+int gameState = 0; // 0 = start screen, 3 = gameplay
 Button startBtn;
-int level = 1; // You can change the level here to test boss, but we havent made levels work yet
+int level = 1; // Change to 10 to test the boss fight directly
+int bulletDamage = 10;
 
 Player player;
 ArrayList<playerAttack> bullets; // Stores all active cheeseball projectiles
 Enemy virks1, virks2, virks3;
 Boss boss;
-Attack bossProjectile;
 Platform[] platforms = new Platform[4];
-Timer dash,c;
+Timer dash, c;
 
 void setup() {
   size(1000, 600);
   frameRate(60);
-   c = new Timer(500);
-    c.start();
+
+  c = new Timer(400);
+  c.start();
+
+  dash = new Timer(2000);
+  dash.start();
+
   player = new Player();
-  bullets = new ArrayList<playerAttack>(); // Initialize the bullet list
-  
+  bullets = new ArrayList<playerAttack>();
+
   virks1 = new Enemy(700, groundLevel - 80);
   virks2 = new Enemy(500, groundLevel - 80);
   virks3 = new Enemy(300, groundLevel - 80);
-  dash = new Timer(2000);
 
-  boss = new Boss(700, groundLevel - 80);
-  bossProjectile = new Attack(boss.x + boss.w / 2, boss.y + boss.h, -5);
+  // Boss uses imageMode(CENTER) with h = 250, so y = groundLevel - 125 rests on the ground
+  boss = new Boss(750, groundLevel - 125);
 
-  // This code creates 4 random platforms or calls them into existence
   for (int i = 0; i < platforms.length; i++) {
     platforms[i] = new Platform();
   }
-  
-  // Start button
-  startBtn = new Button(width/2 - 100, 300, 200, 50, "START", color(141, 153, 183), color(93, 101, 120));
+
+  startBtn = new Button(width / 2 - 100, 300, 200, 50, "START", color(141, 153, 183), color(93, 101, 120));
 }
 
 void draw() {
@@ -45,113 +47,133 @@ void draw() {
     fill(0);
     textSize(50);
     textAlign(CENTER, CENTER);
-    text("MENU for now", width/2, 150);
-    
+    text("MENU for now", width / 2, 150);
+
     startBtn.mouseOver(mouseX, mouseY);
     startBtn.display();
-    dash.start();
-    
   } else if (gameState == 3) {
     background(#D3D3D3);
 
-    // Code for game over
+    // Game over check
     if (player.health <= 0) {
       textSize(50);
       textAlign(CENTER, CENTER);
-      fill(#FF0000); // red game over text
+      fill(#FF0000);
       text("GAME OVER", width / 2, height / 2);
       return;
     }
 
-    // Draw the ground
-    fill(#696969); 
+    // Draw ground
+    fill(#696969);
     noStroke();
     rect(0, groundLevel, width, height - groundLevel);
 
-    // Code for UI (Player Hp, Level, and Dash status)
+    // UI (Level, Dash status, Health)
     fill(0);
     textSize(24);
     textAlign(LEFT);
     text("Level: " + level, 20, 40);
+
     textSize(18);
     text(dash.isFinished() ? "Dash: READY (Q)" : "Dash: Recharging...", 20, 70);
-    
+
     textSize(24);
     textAlign(RIGHT);
     text("Health: " + player.health, width - 20, 40);
 
-    // Resets ground check so player falls when walking off a platform
+    // Reset ground check so player falls off platforms
     player.ground = false;
 
     player.move();
     player.display();
-
-    // Update, display, and clean up player projectiles
     for (int i = bullets.size() - 1; i >= 0; i--) {
       playerAttack b = bullets.get(i);
       b.move();
       b.display();
-      
-      // Remove bullet if it leaves the screen
-      if (b.isOffScreen()) {
+
+      boolean bulletUsed = b.isOffScreen();
+
+      // Check regular enemies before Level 10
+      if (!bulletUsed && level < 10) {
+        if (level > 0 && virks1.alive && virks1.hits(b.x, b.y, b.w, b.h)) {
+          virks1.takeDamage(bulletDamage);
+          bulletUsed = true;
+        } else if (level > 3 && virks2.alive && virks2.hits(b.x, b.y, b.w, b.h)) {
+          virks2.takeDamage(bulletDamage);
+          bulletUsed = true;
+        } else if (level > 5 && virks3.alive && virks3.hits(b.x, b.y, b.w, b.h)) {
+          virks3.takeDamage(bulletDamage);
+          bulletUsed = true;
+        }
+      }
+
+      // Check boss on Level 10
+      if (!bulletUsed && level == 10 && boss.alive) {
+        if (boss.hits(b.x, b.y, b.w, b.h)) {
+          boss.takeDamage(bulletDamage);
+          bulletUsed = true;
+        }
+      }
+
+      if (bulletUsed) {
         bullets.remove(i);
       }
     }
 
-    // Calls the platforms into existence and checks if the player lands on them
+    // Platforms and landing detection
     for (int i = 0; i < platforms.length; i++) {
       platforms[i].display();
       platforms[i].checkLanding(player);
     }
 
-    // Makes regular enemies appear before level 10
+    // Regular enemies before Level 10
     if (level < 10) {
-      if (level > 0) {
+      if (level > 0 && virks1.alive) {
         virks1.display();
         virks1.shoot(player);
       }
-      if (level > 3) {
+      if (level > 3 && virks2.alive) {
         virks2.display();
         virks2.shoot(player);
       }
-      if (level > 5) {
+      if (level > 5 && virks3.alive) {
         virks3.display();
         virks3.shoot(player);
       }
     }
 
-    // Makes the boss appear on level 10
-    if (level == 10) {
+    // Boss fight on Level 10
+    if (level == 10 && boss.alive) {
       boss.display();
       boss.shoot(player);
     }
-
-    // Advance to the next level when walking off the right edge
+//level
     if (player.x >= width && level < 10) {
-      player.x = 50; // Reset player to the left side of the screen
-      level = level + 1;
-      bullets.clear(); // Clear old bullets from previous level
-      
-      // Generate new platforms for the new level
+      player.x = 50;
+      player.velocityY = 0;
+      level++;
+      bullets.clear();
+
+      // Respawn enemies for the new level
+      virks1 = new Enemy(700, groundLevel - 80);
+      virks2 = new Enemy(500, groundLevel - 80);
+      virks3 = new Enemy(300, groundLevel - 80);
+
       for (int i = 0; i < platforms.length; i++) {
         platforms[i] = new Platform();
       }
     }
 
-    // Keep player inside the arena during the Level 10 boss fight
+    // Keep player inside arena on Level 10
     if (level == 10) {
-      if (player.x > width) {
-        player.x = width;
-      } else if (player.x < 0) {
-        player.x = 0;
-      }
+      player.x = constrain(player.x, 0, width);
     }
 
-    // Victory screen when boss is defeated
-    if (boss.health <= 0) {
+    // Victory screen when boss is defeated on Level 10
+    if (level == 10 && (!boss.alive || boss.health <= 0)) {
       rectMode(CORNER);
       fill(#1399BC);
-      rect(0, 0, width, height); // Covers the whole screen
+      rect(0, 0, width, height);
       fill(#FFE817);
       textSize(60);
       textAlign(CENTER, CENTER);
@@ -172,13 +194,16 @@ void keyPressed() {
     if (key == 'w' || key == 'W') {
       player.jump();
     }
-    // Fixed dash so both left and right directions respect the cooldown timer
     if ((key == 'q' || key == 'Q') && dash.isFinished()) {
-      if (player.velocityX > 0) {
-        player.x = constrain(player.x + 200, 0, width);
-        dash.start();
-      } else if (player.velocityX < 0) {
-        player.x = constrain(player.x - 200, 0, width);
+      int dashDir = 0;
+      if (player.velocityX > 0 || player.rightPressed) {
+        dashDir = 1;
+      } else if (player.velocityX < 0 || player.leftPressed) {
+        dashDir = -1;
+      }
+
+      if (dashDir != 0) {
+        player.x = constrain(player.x + (200 * dashDir), 0, width);
         dash.start();
       }
     }
@@ -197,23 +222,24 @@ void keyReleased() {
 void mousePressed() {
   // Fire a new cheeseball toward the mouse cursor during gameplay
   if (gameState == 3 && c.isFinished()) {
-    playerAttack newBullet = new playerAttack(player.x, player.y,40,40);
+    playerAttack newBullet = new playerAttack(player.x, player.y, 40, 40);
     float dx = mouseX - player.x;
     float dy = mouseY - player.y;
     float totalDist = dist(player.x, player.y, mouseX, mouseY);
-    
+
     if (totalDist > 0) {
-      newBullet.speedX = (dx / totalDist) * 12; // Bullet speed of 12
+      newBullet.speedX = (dx / totalDist) * 12;
       newBullet.speedY = (dy / totalDist) * 12;
     }
     bullets.add(newBullet);
     c.start();
   }
 }
+
 void mouseReleased() {
-  if (gameState == 0) {
-    if (startBtn.hover == true) {
-      gameState = 3;
-    }
+  if (gameState == 0 && startBtn.hover) {
+    dash.start();
+    c.start();
+    gameState = 3;
   }
 }

@@ -75,7 +75,7 @@ class Enemy {
 
     if (totalDist > 0) {
       enemyProjectile.speedX = (dx / totalDist) * 10;
-      enemyProjectile.speedY = (dy / totalDist) * 10;
+      enemyProjectile.speedY = -(dy / totalDist) * 10;
     }
   }
 

@@ -2,13 +2,13 @@
 
 float gravity = 0.6;
 float groundLevel = 500;
-int gameState = 0; // 0 = start screen, 3 = gameplay
+int gameState = 0; 
 Button startBtn;
-int level = 1; // Change to 10 to test the boss fight directly
+int level = 1; // Change for boss testing
 int bulletDamage = 10;
 
 Player player;
-ArrayList<playerAttack> bullets; // Stores all active cheeseball projectiles
+ArrayList<playerAttack> bullets;
 Enemy virks1, virks2, virks3;
 Boss boss;
 Platform[] platforms = new Platform[4];
@@ -184,13 +184,13 @@ void draw() {
 
 void keyPressed() {
   if (gameState == 3) {
-    if (key == 'a' || key == 'A') {
+    if (key == 'a') {
       player.leftPressed = true;
     }
-    if (key == 'd' || key == 'D') {
+    if (key == 'd') {
       player.rightPressed = true;
     }
-    if (key == 'w' || key == 'W') {
+    if (key == 'w') {
       player.jump();
     }
     if ((key == CODED && keyCode == SHIFT) && dash.isFinished()) {

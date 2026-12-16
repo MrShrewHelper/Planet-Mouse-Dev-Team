@@ -22,9 +22,6 @@ class Player {
     rightPressed = false;
     damage=10;
 
-    // Initialize the projectile object so it doesn't crash
-    //pP = new playerAttack(x, y,w,h);
-
     // Code for each way the player is facing
     playerImgLeft = loadImage("UMP.png");
     playerImgRight = createImage(playerImgLeft.width, playerImgLeft.height, ARGB);
@@ -66,7 +63,7 @@ class Player {
     x = x + velocityX;
     y = y + velocityY;
 
-    // Keep player on the screen
+    // Keeps player on the screen
     if (x < 0) {
       x = 0;
     }
@@ -93,7 +90,7 @@ class Player {
   }
 
   void aimAt() {
-    // Projectile starts at the center of the player (since imageMode is CENTER)
+    // Projectile starts at the center of the player
     pP.x = x;
     pP.y = y;
 
@@ -104,7 +101,7 @@ class Player {
 
     if (totalDist > 0) {
       pP.speedX = (dx / totalDist) * 10;
-      pP.speedY = (dy / totalDist) * 10; // Removed the minus sign so Y direction is accurate
+      pP.speedY = (dy / totalDist) * 10; 
     }
 
     float distance = dist(e.x, e.y, pP.x, pP.y);

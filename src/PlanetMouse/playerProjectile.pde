@@ -19,7 +19,7 @@ class playerAttack {
   }
 
   void move() {
-    // Move smoothly using the velocity calculated in aimAt()
+    // Move smoothly using the velocity calculated in aimAt() in Player class
     x = x + speedX;
     y = y + speedY;
   }

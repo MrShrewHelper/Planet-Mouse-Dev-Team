@@ -194,17 +194,8 @@ void keyPressed() {
       player.jump();
     }
     if ((key == CODED && keyCode == SHIFT) && dash.isFinished()) {
-      int dashDir = 0;
-      if (player.velocityX > 0 || player.rightPressed) {
-        dashDir = 1;
-      } else if (player.velocityX < 0 || player.leftPressed) {
-        dashDir = -1;
-      }
-
-      if (dashDir != 0) {
-        player.x = constrain(player.x + (200 * dashDir), 0, width);
-        dash.start();
-      }
+      player.dashFrames = 12;
+      dash.start();
     }
   }
 }

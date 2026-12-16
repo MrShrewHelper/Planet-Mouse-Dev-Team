@@ -6,8 +6,9 @@ class Player {
   boolean ground, leftPressed, rightPressed;
   PImage playerImgLeft;
   PImage playerImgRight;
+  int dashFrames = 0;
   playerAttack pP;
-    Enemy e;
+  Enemy e;
   Player() {
     x = 200;
     y = 100;
@@ -48,15 +49,21 @@ class Player {
       velocityY = velocityY + gravity;
     }
 
- 
-    if (leftPressed == true) {
-      velocityX = -5;
-      facing = -1;
-    } else if (rightPressed == true) {
-      velocityX = 5;
-      facing = 1;
+
+    if (dashFrames > 0) {
+      if (facing == 1) velocityX = 20;
+      if (facing == -1) velocityX = -20;
+      dashFrames = dashFrames - 1;
     } else {
-      velocityX = velocityX * 0.7; // friction
+      if (leftPressed == true) {
+        velocityX = -5;
+        facing = -1;
+      } else if (rightPressed == true) {
+        velocityX = 5;
+        facing = 1;
+      } else {
+        velocityX = velocityX * 0.7;
+      }
     }
 
     // Update position
@@ -101,7 +108,7 @@ class Player {
 
     if (totalDist > 0) {
       pP.speedX = (dx / totalDist) * 10;
-      pP.speedY = (dy / totalDist) * 10; 
+      pP.speedY = (dy / totalDist) * 10;
     }
 
     float distance = dist(e.x, e.y, pP.x, pP.y);
@@ -112,11 +119,11 @@ class Player {
   }
 
   void shoot() {
-  
+
     if (mousePressed == true && c.isFinished()) {
       pP.move();
       pP.display();
       c.start();
     }
-  } 
+  }
 }
